@@ -1,9 +1,11 @@
 import Link from "next/link";
+import Calendar from "./Calendar";
 // import layout  from "./layout";
 // import link_package from "./components/link_package";
 import { navbar, link_package } from "./components";
 
 export default function Home() {
+  // const n_days = 5;
   return (
     <div>
       center or the{" "}
