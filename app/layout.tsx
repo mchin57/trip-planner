@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { navbar, link_package } from "./components";
+import { Navbar, LinkPackage } from "@/components";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,25 +23,33 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const acc_page: link_package = {
+  const acc_page: LinkPackage = {
     display_name: "Account",
     link: "/account/profile",
   };
 
-  const calendar_page: link_package = {
+  const calendar_page: LinkPackage = {
     display_name: "Calendar",
     link: "/calendar",
   };
 
-  const navbar_links: link_package[] = [acc_page, calendar_page];
+  const home_page: LinkPackage = {
+    display_name: "Home",
+    link: "/",
+  };
+
+  const navbar_links: LinkPackage[] = [acc_page, calendar_page, home_page];
 
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      {navbar(navbar_links)}
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Navbar links={navbar_links} />
+
+        {children}
+      </body>
     </html>
   );
 }

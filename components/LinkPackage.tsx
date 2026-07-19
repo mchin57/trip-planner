@@ -1,4 +1,4 @@
-export interface link_package {
+export interface LinkPackage {
   display_name: string;
   link: string;
 }

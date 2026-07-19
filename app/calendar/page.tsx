@@ -1,7 +1,5 @@
+import Calendar from "@/components/Calendar";
+
 export default function calendar() {
-  return (
-    <div>
-      <p>The Calendar page</p>
-    </div>
-  );
+  return <div>{Calendar(15)}</div>;
 }
