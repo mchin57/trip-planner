@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Calendar from "@/components/Calendar";
+import CreateTrip from "@/components/Create_trip";
 // import layout  from "./layout";
 // import link_package from "./components/link_package";
 
@@ -14,6 +14,7 @@ export default function Home() {
       >
         go to authentication page
       </Link>{" "}
+      <CreateTrip />;
     </div>
   );
 }
