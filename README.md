@@ -1,36 +1,15 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a trip planner designed to coordinate between multiple different people, trips and activities.
+Currently, the website itself is partially built. It stores trips, shows them only to relevent users, and allows you to invite other users to a trip. The database is mostly built, though race conditions are not currently handled, and the scheduling features are not yet functional.
 
-## Getting Started three
+It uses next.js, typescript, tailwind and supabase with postgress for the database, auth and rls
 
-First, run the development server:
+Uses RLS as the primary security boundary to ensure that users only have accesss to trips they are part of
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Atomic databse functions:
+create trip - inserts the trip and the owner's membership in one transaction
+join trip - validates an invite token and can be called repeatedly
+kept rls functions rather than client calls so that all synchronization happens through the database instead of distributed across multiple clients
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Upcomming:
+Availability overlap algorithm - allows people to list their entire availabilty and potential itinerary to decide optimal timing
+real time collaborative itinerary - ensures that conflicts and race conditions do not happen, again synchronization throught the database instead of client side
